@@ -1,0 +1,14 @@
+{
+  "name": "oxc-node-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compare": "node compare.mjs"
+  },
+  "devDependencies": {
+    "@oxc-node/cli": "1.0.4",
+    "@oxc-node/core": "1.0.4",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  }
+}
