@@ -40,3 +40,14 @@ Apple M4、Node.js v26.15.0、oxc-node 1.0.4 での結果です。
 | `parameter-properties.ts` | NG: ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX | OK: 3 |
 | `paths.ts` | NG: ERR_MODULE_NOT_FOUND | OK: red |
 | `types-only.ts` | OK: hello, buri | OK: hello, buri |
+
+## スタックトレース
+
+`stack/throw.ts` は、enum と parameter properties のあとで、14行目で例外を投げるファイルです。
+変換で行数が変わりますが、oxc-node はインラインの source map を付けるので、スタックトレースは元の `.ts` の行を指します。
+
+```sh
+npx oxnode stack/throw.ts
+# .../stack/throw.ts:14
+# throw new Error("ここは14行目");
+```
